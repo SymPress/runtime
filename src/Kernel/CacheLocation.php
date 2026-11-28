@@ -11,7 +11,7 @@ use Symfony\Component\Filesystem\Path;
 
 // phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable -- Match Kernel's public directory boundary without executing or booting it.
 
-/** Read-only counterpart of the installed kernel's CachePath selection (Kernel 1.1.5 to 1.1.18). @internal */
+/** Read-only counterpart of the installed kernel's CachePath selection (Kernel 1.1.19). @internal */
 final class CacheLocation
 {
     /** @param list<string> $publicRoots */

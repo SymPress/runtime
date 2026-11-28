@@ -16,8 +16,8 @@ final class ArchitectureTest extends TestCase
         $manifest = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
         self::assertArrayNotHasKey('sympress/kernel', $manifest['require']);
         self::assertArrayHasKey('sympress/kernel', $manifest['suggest']);
-        self::assertTrue(Semver::satisfies('1.1.4', $manifest['conflict']['sympress/kernel']));
-        foreach (['1.1.5', '1.2.0'] as $version) {
+        self::assertTrue(Semver::satisfies('1.1.18', $manifest['conflict']['sympress/kernel']));
+        foreach (['1.1.19', '1.2.0'] as $version) {
             self::assertFalse(Semver::satisfies($version, $manifest['conflict']['sympress/kernel']));
             self::assertTrue(Semver::satisfies($version, $manifest['require-dev']['sympress/kernel']));
         }
@@ -42,7 +42,8 @@ final class ArchitectureTest extends TestCase
             }
             $expected = match ($name) {
                 'symfony/dependency-injection' => '^8.1.8',
-                'symfony/filesystem', 'symfony/http-client' => '^8.1.11',
+                'symfony/filesystem' => '^8.1.11',
+                'symfony/http-client' => '^8.1.12',
                 default => '^8.1',
             };
             self::assertSame($expected, $constraint);
