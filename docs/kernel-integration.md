@@ -1,6 +1,6 @@
 # Kernel operations
 
-The package works without sympress/kernel. Runtime 1.2.3 requires Kernel 1.1.5 or newer when the optional kernel is installed. When the kernel is installed, generated wp-config registers the optional RuntimeBundle through the kernel's public bundle filter. This makes `wp console doctor`, `wp console check`, `wp console validate` and `wp console dump-env production` available. If you override wp-config.php, register `SymPress\Runtime\Bridge\Kernel\RuntimeBundle::class => ['all' => true]` in `config/bundles.php` or preserve the generated filter.
+The package works without sympress/kernel. Runtime 1.3.6 requires Kernel 1.1.19 or newer when the optional kernel is installed. When the kernel is installed, generated wp-config registers the optional RuntimeBundle through the kernel's public bundle filter. This makes `wp console doctor`, `wp console check`, `wp console validate` and `wp console dump-env production` available. If you override wp-config.php, register `SymPress\Runtime\Bridge\Kernel\RuntimeBundle::class => ['all' => true]` in `config/bundles.php` or preserve the generated filter.
 
 Standalone commands:
 
@@ -29,7 +29,7 @@ the system temporary directory. It removes only the selected environment's
 rules apply only to kernel maintenance; generated project artifacts retain their
 project boundary.
 
-Doctor computes the same cache location as the installed kernel (1.1.5 to 1.1.18)
+Doctor computes the same cache location as the installed kernel (1.1.19)
 without booting Kernel, creating a directory or changing permissions. A missing
 selected directory remains unknown; an unsafe explicit root fails.
 `kernel.cache-migration` warns when Kernel would select its private per-user

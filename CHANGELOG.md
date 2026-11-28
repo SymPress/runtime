@@ -4,6 +4,10 @@
 
 No changes yet.
 
+## 1.3.6 — 2026-11-28
+
+- Update the locked Symfony components to 8.1.12 for the November 25 security advisories.
+
 ## 1.3.5 — 2026-11-23
 
 - Select the same kernel cache as `sympress/kernel` 1.1.15 to 1.1.18: a cache is trusted only when the PHP process owns it and neither it nor a parent inside the project is group/world writable, and from 1.1.18 a symlinked `<base>/<environment>/kernel` is untrusted. `kernel-cache` no longer clears a directory the kernel stopped using, and Doctor no longer passes a cache the kernel rejects, including a read-only cache warmed by another user.
