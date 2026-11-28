@@ -107,11 +107,15 @@ jobs:
           coverage: none
       - name: Resolve current stable development tools and lowest production dependencies
         run: |
-          composer update --no-interaction --no-progress --prefer-dist
-          # Keep QA tool versions current; lower the production boundary and its dependencies.
-          # shellcheck disable=SC2016 # PHP variables must not be expanded by Bash.
-          mapfile -t packages < <(php -r '$manifest = json_decode(file_get_contents("composer.json"), true, flags: JSON_THROW_ON_ERROR); foreach (array_keys($manifest["require"]) as $name) { if (str_contains($name, "/")) { echo $name, PHP_EOL; } }')
-          composer update "${packages[@]}" --prefer-lowest --prefer-stable --with-dependencies --no-interaction --no-progress --prefer-dist
+          # Select current QA tools compatible with the 8.1 line before lowering production dependencies.
+          mapfile -t packages < <(jq -r '.require | keys[] | select(contains("/"))' composer.json)
+          mapfile -t constraints < <(jq -r '.require | to_entries[] | select(.key | startswith("symfony/")) | "\(.key):\(.value) <8.2"' composer.json)
+          bounds=()
+          for constraint in "${constraints[@]}"; do
+            bounds+=(--with "$constraint")
+          done
+          composer update "${bounds[@]}" --no-interaction --no-progress --prefer-dist
+          composer update "${packages[@]}" "${bounds[@]}" --prefer-lowest --prefer-stable --with-dependencies --no-interaction --no-progress --prefer-dist
       - name: Validate and run strict QA on the lower dependency boundary
         run: |
           composer validate --strict
