@@ -63,7 +63,7 @@ final readonly class Doctor
             if (!is_string($profile)) {
                 throw new RuntimeException('Invalid compatibility profile.');
             }
-            [$env] = EnvironmentInspection::loadReader($this->config, $this->paths);
+            [$env, $source] = EnvironmentInspection::loadReader($this->config, $this->paths);
             $kernel = new KernelPaths($env, $this->paths, $webroot);
             $canonical = $kernel->environment();
             if ($production || in_array($canonical, ['staging', 'production'], true)) {
@@ -143,8 +143,16 @@ final readonly class Doctor
                     $ancestor = dirname($ancestor);
                 }
                 $writable = is_writable($ancestor);
-                $readOnlyReady = $canonical === 'production' && $dump && is_readable($path);
-                $record('permissions.' . $id, $writable || $readOnlyReady ? 'pass' : 'fail', $writable ? 'Target or nearest existing parent is writable.' : ($readOnlyReady ? 'Readable production artifact; environment dump is present.' : 'Target cannot be written and is not ready for read-only production.'));
+                $readOnlyReady = match ($canonical) {
+                    'production' => $dump && is_readable($path),
+                    'staging' => $source === 'dump' && is_readable($path) && match ($id) {
+                        'configuration' => is_file($path),
+                        'content' => is_dir($path) && is_executable($path),
+                        default => false,
+                    },
+                    default => false,
+                };
+                $record('permissions.' . $id, $writable || $readOnlyReady ? 'pass' : 'fail', $writable ? 'Target or nearest existing parent is writable.' : ($readOnlyReady ? 'Readable deployment artifact with an environment dump.' : 'Target cannot be written and is not ready for read-only deployment.'));
             }
         } catch (Throwable) {
             $record('runtime-inspection', 'fail', 'Runtime environment or dependency inspection failed; values are redacted.');

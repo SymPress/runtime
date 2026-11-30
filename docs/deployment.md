@@ -84,7 +84,9 @@ Deploy these artifacts together with the reviewed lockfile/application release:
 
 Build in the destination release layout where possible. Generated configuration uses relative paths, so moving the whole tree while preserving relationships is supported by those path expressions. Changing the relative core/content/vendor/environment locations requires regeneration. Dumps can contain absolute application values; compiled kernel caches, Composer path-repository links and application artifacts can also depend on the build root. Rebuild those for the destination, or explicitly verify their portability before switching traffic. Do not assume a relocated directory is a validated deployment.
 
-Generate the environment dump and warm the application's production kernel cache before making the release read-only. Default private-file mode is 0600: provision the PHP runtime identity/ownership so it can read required configuration and secrets without making them public. Verify a real WordPress request and kernel boot under that identity with writes disabled.
+Generate the environment dump and warm the application's kernel cache for the selected deployment environment before making the release read-only. Default private-file mode is 0600: provision the PHP runtime identity/ownership so it can read required configuration and secrets without making them public. Verify a real WordPress request and kernel boot under that identity with writes disabled.
+
+For staging, Doctor accepts read-only WordPress files when it loads the deployment dump. The PHP user must be able to read the configuration file and read and traverse the content directory.
 
 Keep the environment directory itself unwritable for the PHP runtime identity once the dump exists. The generated configuration executes `.env.dump.php` and `.env.cached.php` from that directory, so write access there turns any web-process file write into executable bootstrap code; `doctor --production` reports this as `production.env-dir-readonly`. A dump also removes the per-request `stat()` of each environment source file that the mutable cache needs.
 
