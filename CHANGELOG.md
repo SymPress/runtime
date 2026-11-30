@@ -4,6 +4,10 @@
 
 No changes yet.
 
+## 1.3.7 — 2026-11-30
+
+- Allow read-only WordPress configuration and content in staging when Doctor loads the deployment dump and PHP can read the configuration and traverse the content directory.
+
 ## 1.3.6 — 2026-11-28
 
 - Update the locked Symfony components to 8.1.12 for the November 25 security advisories.

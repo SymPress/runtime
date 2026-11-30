@@ -12,14 +12,14 @@ use Symfony\Component\Process\Process;
 
 final class ProductionDoctorTest extends TemporaryProject
 {
-    private function fixture(): void
+    private function fixture(string $environment = 'production'): void
     {
         $this->write('vendor/autoload.php', '<?php return require ' . var_export(dirname(__DIR__, 2) . '/vendor/autoload.php', true) . ';');
         $this->configuration();
         $this->write('public/wp/wp-load.php', '<?php // never executed');
         $this->write('public/.keep', '');
         $this->write('public/content/.keep', '');
-        $this->write('.env', "WP_ENVIRONMENT_TYPE=production\nWP_HOME=https://example.test\nDB_NAME=fixture\nDB_USER=fixture\nDB_HOST=localhost\nDB_PASSWORD=private-credential\nAPP_SECRET=" . str_repeat('test-secret-', 4) . "\nWPDB_ENV_VALID=true\nWPDB_EXISTS=true\nWP_INSTALLED=true\n");
+        $this->write('.env', "WP_ENVIRONMENT_TYPE={$environment}\nWP_HOME=https://example.test\nDB_NAME=fixture\nDB_USER=fixture\nDB_HOST=localhost\nDB_PASSWORD=private-credential\nAPP_SECRET=" . str_repeat('test-secret-', 4) . "\nWPDB_ENV_VALID=true\nWPDB_EXISTS=true\nWP_INSTALLED=true\n");
         chmod($this->root . '/.env', 0600);
         $template = file_get_contents(dirname(__DIR__, 2) . '/templates/wp-config.php');
         self::assertIsString($template);
@@ -86,6 +86,43 @@ final class ProductionDoctorTest extends TemporaryProject
         $checks = $report['checks'];
 
         return [$process->getExitCode(), array_column($checks, 'status', 'id'), $process->getOutput() . $process->getErrorOutput()];
+    }
+
+    /** @return iterable<string, array{string, string, int, int, string, string}> */
+    public static function readOnlyWordPressArtifacts(): iterable
+    {
+        yield 'staging build' => ['staging', 'valid', 0400, 0500, 'pass', 'pass'];
+        yield 'missing dump' => ['staging', 'missing', 0400, 0500, 'fail', 'fail'];
+        yield 'unused dump' => ['staging', 'empty', 0400, 0500, 'fail', 'fail'];
+        yield 'unreadable configuration' => ['staging', 'valid', 0000, 0500, 'fail', 'pass'];
+        yield 'untraversable content' => ['staging', 'valid', 0400, 0400, 'pass', 'fail'];
+        yield 'development build' => ['development', 'valid', 0400, 0500, 'fail', 'fail'];
+    }
+
+    #[DataProvider('readOnlyWordPressArtifacts')]
+    public function testReadOnlyWordPressPermissions(string $environment, string $dump, int $configMode, int $contentMode, string $configStatus, string $contentStatus): void
+    {
+        $this->fixture($environment);
+        if ($dump === 'missing') {
+            unlink($this->root . '/.env.dump.php');
+        } elseif ($dump === 'empty') {
+            $file = $this->root . '/.env.dump.php';
+            $data = EnvCacheFormat::read($file);
+            $data['values'] = [];
+            $this->write('.env.dump.php', EnvCacheFormat::encode($data));
+        }
+        $config = $this->root . '/public/wp-config.php';
+        $content = $this->root . '/public/content';
+        chmod($config, $configMode);
+        chmod($content, $contentMode);
+        try {
+            [, $checks] = $this->diagnose();
+            self::assertSame($configStatus, $checks['permissions.configuration']);
+            self::assertSame($contentStatus, $checks['permissions.content']);
+        } finally {
+            chmod($content, 0700);
+            chmod($config, 0600);
+        }
     }
 
     public function testWritableEnvironmentDirectoryWithDumpFailsProductionCheck(): void
