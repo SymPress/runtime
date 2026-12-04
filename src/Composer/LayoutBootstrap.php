@@ -44,8 +44,13 @@ final class LayoutBootstrap
             return;
         }
         $command = [PHP_BINARY, dirname(__DIR__, 2) . '/bin/prepare-layout.php', $root, $vendor, $manifest, ...array_slice($arguments, 1)];
-        // Duplicate the OS descriptors at their current positions after any earlier child.
-        $process = proc_open($command, [['redirect', 0], ['redirect', 1], ['redirect', 2]], $pipes, $root, null, ['bypass_shell' => true]);
+        // Open fresh standard streams at the positions left by earlier children.
+        $descriptors = [
+            ['file', 'php://stdin', 'rb'],
+            ['file', 'php://stdout', 'wb'],
+            ['file', 'php://stderr', 'wb'],
+        ];
+        $process = proc_open($command, $descriptors, $pipes, $root, null, ['bypass_shell' => true]);
         if (!is_resource($process)) {
             throw new RuntimeException('Cannot start offline package layout preparation.');
         }

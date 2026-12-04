@@ -46,8 +46,13 @@ final readonly class Command
             $command[] = '--no-ansi';
         }
         $pipes = [];
-        // Duplicate the OS descriptors at their current positions after any earlier child.
-        $process = proc_open($command, [['redirect', 0], ['redirect', 1], ['redirect', 2]], $pipes, $this->root);
+        // Open fresh standard streams at the positions left by earlier children.
+        $descriptors = [
+            ['file', 'php://stdin', 'rb'],
+            ['file', 'php://stdout', 'wb'],
+            ['file', 'php://stderr', 'wb'],
+        ];
+        $process = proc_open($command, $descriptors, $pipes, $this->root);
         if (!is_resource($process)) {
             throw new RuntimeException('Cannot start the Runtime process.');
         }
