@@ -46,7 +46,13 @@ final readonly class Command
             $command[] = '--no-ansi';
         }
         $pipes = [];
-        $process = proc_open($command, [STDIN, STDOUT, STDERR], $pipes, $this->root);
+        // Open fresh standard streams at the positions left by earlier children.
+        $descriptors = [
+            ['file', 'php://stdin', 'rb'],
+            ['file', 'php://stdout', 'wb'],
+            ['file', 'php://stderr', 'wb'],
+        ];
+        $process = proc_open($command, $descriptors, $pipes, $this->root);
         if (!is_resource($process)) {
             throw new RuntimeException('Cannot start the Runtime process.');
         }
