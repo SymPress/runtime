@@ -20,7 +20,8 @@ final class RunnerProcess
         $file = ContextFile::create($context);
         try {
             $command = [PHP_BINARY, dirname(__DIR__, 2) . '/bin/runtime', '--runtime-context=' . $file, ...$arguments];
-            $process = proc_open($command, [STDIN, STDOUT, STDERR], $pipes, $context->root, null, ['bypass_shell' => true]);
+            // Duplicate the OS descriptors at their current positions after any earlier child.
+            $process = proc_open($command, [['redirect', 0], ['redirect', 1], ['redirect', 2]], $pipes, $context->root, null, ['bypass_shell' => true]);
             if (!is_resource($process)) {
                 throw new RuntimeException('Cannot start the isolated runtime process.');
             }
