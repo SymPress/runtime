@@ -13,8 +13,8 @@ final class InheritedStreamsTest extends TemporaryProject
     public static function launchers(): iterable
     {
         foreach (['composer', 'layout', 'wp-cli'] as $entry) {
-            yield "$entry separate" => [$entry, false];
-            yield "$entry combined" => [$entry, true];
+            yield "{$entry} separate" => [$entry, false];
+            yield "{$entry} combined" => [$entry, true];
         }
     }
 
@@ -66,8 +66,9 @@ PHPHOST);
         self::assertIsResource($process);
         self::assertSame(0, proc_close($process));
         self::assertSame($combined ? 'first(once)err1second()err2' : 'first(once)second()', file_get_contents($this->root . '/stdout'));
-        if (!$combined) {
-            self::assertSame('err1err2', file_get_contents($this->root . '/stderr'));
+        if ($combined) {
+            return;
         }
+        self::assertSame('err1err2', file_get_contents($this->root . '/stderr'));
     }
 }
