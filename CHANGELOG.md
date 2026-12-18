@@ -4,6 +4,10 @@
 
 No changes yet.
 
+## 1.3.8 — 2026-12-18
+
+- Update affected Symfony components in the lock file to 8.1.15. Require a patched Symfony HTTP client for downloads. Update locked Composer to 2.11.4.
+
 ## 1.3.7 — 2026-11-30
 
 - Allow read-only WordPress configuration and content in staging when Doctor loads the deployment dump and PHP can read the configuration and traverse the content directory.
