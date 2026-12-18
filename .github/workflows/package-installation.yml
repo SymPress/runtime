@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - name: stable
-            composer: '2.10.3'
+            composer: '2.11.4'
           - name: latest
             composer: '2'
     steps:
@@ -45,7 +45,7 @@ jobs:
       - name: Repeat recovery tests with warning diagnostics
         run: |
           for seed in 1 2 3 4 5; do
-            php vendor/bin/phpunit --no-logging --display-all-issues --fail-on-warning --fail-on-phpunit-deprecation --order-by=random --random-order-seed="$seed" --filter 'PackageLayoutTest|PackageDestinationTest'
+            php vendor/bin/phpunit --no-logging --display-all-issues --fail-on-warning --fail-on-phpunit-deprecation --order-by=random --random-seed="$seed" --filter 'PackageLayoutTest|PackageDestinationTest'
           done
       - name: Verify shared-group access using distinct PHP identities
         run: sudo "$(command -v php)" vendor/bin/phpunit --no-logging --fail-on-skipped tools/tests/SharedGroupTest.php

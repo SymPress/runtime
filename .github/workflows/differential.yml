@@ -36,7 +36,7 @@ jobs:
         with:
           php-version: '8.5.9'
           extensions: curl, dom, mbstring, mysqli
-          tools: composer:2.10.3
+          tools: composer:2.11.4
           coverage: none
       - name: Install candidate dependencies
         run: composer install --no-interaction --no-progress --no-plugins --no-scripts
