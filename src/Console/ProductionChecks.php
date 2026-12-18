@@ -255,7 +255,7 @@ final readonly class ProductionChecks
                 $index += 7;
                 continue;
             }
-            if (($tokens[$index] ?? '') === 'defined' && ($tokens[$index + 1] ?? '') === '(' && ($tokens[$index + 3] ?? '') === ')' && ($tokens[$index + 4] ?? '') === '||' && ($tokens[$index + 2] ?? '') === ($tokens[$index + 7] ?? '')) {
+            if ($tokens[$index] === 'defined' && ($tokens[$index + 1] ?? '') === '(' && ($tokens[$index + 3] ?? '') === ')' && ($tokens[$index + 4] ?? '') === '||' && ($tokens[$index + 2] ?? '') === ($tokens[$index + 7] ?? '')) {
                 $index += 5;
             }
             if (($tokens[$index] ?? '') !== 'define' || ($tokens[$index + 1] ?? '') !== '(' || ($tokens[$index + 3] ?? '') !== ',' || ($tokens[$index + 5] ?? '') !== ')' || ($tokens[$index + 6] ?? '') !== ';') {
