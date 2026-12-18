@@ -43,7 +43,7 @@ final class ArchitectureTest extends TestCase
             $expected = match ($name) {
                 'symfony/dependency-injection' => '^8.1.8',
                 'symfony/filesystem' => '^8.1.11',
-                'symfony/http-client' => '^8.1.12',
+                'symfony/http-client' => '~8.1.15 || ^8.2.2',
                 default => '^8.1',
             };
             self::assertSame($expected, $constraint);
