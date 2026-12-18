@@ -1,7 +1,7 @@
 # Getting started
 
 This guide creates a Composer-managed WordPress site with a `public/` document root.
-You need PHP 8.5+, Composer 2.10.3+, a database and a web server. Runtime is available
+You need PHP 8.5+, Composer 2.11.4+, a database and a web server. Runtime is available
 from Packagist without a custom repository or access credentials. Private project
 dependencies can use their own Composer authentication or SSH agent.
 

@@ -32,7 +32,7 @@ tests compare command output and exit status with direct binary execution,
 including invocation from a project subdirectory and a missing WordPress install.
 
 The public package uses stable Kernel/QA versions and no local path repository.
-Composer's library constraint is `^2.10.3`, covered by minimum/latest integration
+Composer's library constraint is `^2.11.4`, covered by minimum/latest integration
 checks. Platform contracts distinguish portable behavior from Linux-only fixtures.
 The lowest-dependency run exposed PHP 8.5 deprecations in older event-dispatcher
 contracts, contaminating command/JSON output. We set the supported contracts

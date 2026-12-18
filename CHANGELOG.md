@@ -6,7 +6,8 @@ No changes yet.
 
 ## 1.3.8 — 2026-12-18
 
-- Update affected Symfony components in the lock file to 8.1.15. Require a patched Symfony HTTP client for downloads. Update locked Composer to 2.11.4.
+- Update affected Symfony components in the lock file to 8.1.15. Require a patched Symfony HTTP client for downloads.
+- Require Composer 2.11.4 or later within 2.x for [GHSA-9hpw-685q-356f](https://github.com/composer/composer/security/advisories/GHSA-9hpw-685q-356f). Upgrade the Composer CLI before updating Runtime and its Composer library dependency.
 
 ## 1.3.7 — 2026-11-30
 

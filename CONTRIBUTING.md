@@ -11,7 +11,7 @@ New 1.1 features must preserve the published 1.x compatibility contract.
 
 ## Local setup
 
-Use PHP 8.5+, Composer 2.10.3+ and Git. All development dependencies, including
+Use PHP 8.5+, Composer 2.11.4+ and Git. All development dependencies, including
 SymPress QA and the kernel integration fixture, are publicly available.
 
 ```sh

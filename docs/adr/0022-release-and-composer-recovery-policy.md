@@ -8,14 +8,14 @@ Use normal Composer installation with the standard installers for routine builds
 Offline placement is a bounded recovery feature, with the same documented behavior
 for supported layouts; it is not a substitute for dependency resolution.
 
-The production Composer library is constrained to `^2.10.3`. This excludes Composer 3 and older vulnerable versions.
+The production Composer library is constrained to `^2.11.4`. This excludes Composer 3 and older vulnerable versions.
 Only Composer major 2 is supported; the matrix below exercises exact reviewed versions. Older available minor releases are affected by
 [Composer security advisories](https://github.com/composer/composer/security/advisories);
-security blocking remains enabled. The [2.10.3 changelog](https://getcomposer.org/changelog/2.10.3)
+security blocking remains enabled. The [2.11.4 changelog](https://getcomposer.org/changelog/2.11.4)
 records the relevant security fixes.
 
 The blocking CI matrix exercises the minimum supported stable Composer CLI/library
-2.10.3 and the latest stable Composer 2 CLI with its matching library. Reports
+2.11.4 and the latest stable Composer 2 CLI with its matching library. Reports
 record the actual CLI/library versions and source hashes and assert that the
 requested library was used. Both rows run real WPackagist normal/offline installs
 and randomized recovery contracts. Historical snapshot evidence remains historical;
