@@ -24,7 +24,7 @@ The [compatibility policy](docs/compatibility-policy.md) applies to 1.x. Securit
 fixes may reject unsafe inputs outside the supported contract, with a release
 note and a documented safe migration path.
 
-The supported Composer library begins at 2.10.3. The minimum and latest stable
+The supported Composer library begins at 2.11.4. The minimum and latest stable
 Composer CLI/library combinations are tested for package recovery, including a
 scheduled run which opens or updates an issue when compatibility fails. Review
 those results before adopting a newer minor. Dependency security blocking must
