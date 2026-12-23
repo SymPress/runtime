@@ -49,7 +49,7 @@ final class ArchitectureTest extends TestCase
             self::assertSame($expected, $constraint);
         }
         self::assertArrayHasKey('sympress/qa', $manifest['require-dev']);
-        self::assertStringContainsString('sympress/workflows/.github/workflows/sympress-qa.yml@2ebe47e2bc6d402c172015b64c0f5a9f2bf0c322', (string) file_get_contents($root . '/.github/workflows/qa.yml'));
+        self::assertStringContainsString('sympress/workflows/.github/workflows/sympress-qa.yml@98bb72150079a555ec9b08db3b2ccb721a44874c', (string) file_get_contents($root . '/.github/workflows/qa.yml'));
         $workflow = (string) file_get_contents($root . '/.github/workflows/differential.yml');
         self::assertStringContainsString('--fail-on-skipped', $workflow);
         self::assertStringContainsString('tools/parity-evidence.py', $workflow);
